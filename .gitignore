@@ -1,15 +1,7 @@
-venv/
 __pycache__/
 *.pyc
 *.pyo
-*.pyd
-.Python
-*.so
-*.egg
-*.egg-info/
-dist/
-build/
-*.xlsx
 *.positions.json
+beispieldaten.xlsx
 .DS_Store
 Thumbs.db
