@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Fantasy-Land erstellen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="karte"></canvas>
+
+<header id="kopfzeile">
+  <input id="projektname" type="text" aria-label="Projektname">
+  <div class="knopgruppe">
+    <button id="knRueck" class="knopf" title="Rückgängig">↷</button>
+    <button id="knVor" class="knopf" title="Wiederholen">↶</button>
+    <button id="knAlles" class="knopf" title="Alles anzeigen">⤢</button>
+    <button id="knEbenen" class="knopf" title="Ebenen">☰ Ebenen</button>
+    <button id="knReiche" class="knopf" title="Reiche">⚑ Reiche</button>
+    <button id="knMenue" class="knopf" title="Projekt-Menü">⋯</button>
+  </div>
+</header>
+
+<div id="hinweis" role="status"></div>
+
+<nav id="werkzeuge">
+  <div class="werkgruppe">
+    <button class="werkzeug" data-werk="auswahl"><span class="wz-bild">☝</span>Auswählen</button>
+    <button class="werkzeug" data-werk="land"><span class="wz-bild">☗</span>Land</button>
+    <button class="werkzeug" data-werk="teilen"><span class="wz-bild">✂</span>Teilen</button>
+    <button class="werkzeug" data-werk="gebirge"><span class="wz-bild">▲</span>Gebirge</button>
+    <button class="werkzeug" data-werk="fluss"><span class="wz-bild">≈</span>Fluss</button>
+    <button class="werkzeug" data-werk="stadt"><span class="wz-bild">◉</span>Stadt</button>
+    <button class="werkzeug" data-werk="burg"><span class="wz-bild">⛨</span>Burg</button>
+  </div>
+</nav>
+
+<section id="panel" class="versteckt">
+  <h2 id="panelTitel">Auswahl</h2>
+  <label class="feld">Name
+    <input id="feldName" type="text">
+  </label>
+  <label class="feld">Notizen
+    <textarea id="feldNotizen" rows="3"></textarea>
+  </label>
+  <label class="feld" id="reichFeld">
+    Reich
+    <select id="feldReich"><option value="">– kein Reich –</option></select>
+  </label>
+  <p id="reichHinweis" class="klein"></p>
+  <button id="knLoeschen" class="gefahrknopf">Löschen</button>
+  <button id="knSchliessen" class="zweitknopf">Auswahl aufheben</button>
+</section>
+
+<section id="ebenenPanel" class="versteckt">
+  <h2>Ebenen</h2>
+  <p class="klein">Auge zeigt oder versteckt, Schloss sperrt gegen Bearbeitung.</p>
+  <ul id="ebenenListe"></ul>
+  <button id="knEbenenZu" class="zweitknopf">Schließen</button>
+</section>
+
+<section id="reichPanel" class="versteckt">
+  <h2>Reiche</h2>
+  <p class="klein">Ein Reich wird beim Antippen einer obersten Provinz zugewiesen. Untergebiete erben Reich und Farbe.</p>
+  <ul id="reichListe"></ul>
+  <div class="werkgruppe">
+    <label class="feld">Neues Reich
+      <input id="neuesReichName" type="text" placeholder="">
+    </label>
+    <label class="feld">Farbe
+      <input id="neuesReichFarbe" type="color" value="#7a9e4f">
+    </label>
+    <button id="knReichNeu" class="hauptknopf">Reich anlegen</button>
+  </div>
+  <button id="knReichZu" class="zweitknopf">Schließen</button>
+</section>
+
+<section id="menuePanel" class="versteckt">
+  <h2>Projekt</h2>
+  <p class="klein" id="speicherHinweis">Automatisch gespeichert</p>
+  <button id="knSichern" class="hauptknopf">Als Datei sichern</button>
+  <label class="hauptknopf dateiKnopf">Datei laden
+    <input id="dateiEingabe" type="file" accept=".json,application/json">
+  </label>
+  <button id="knNeu" class="gefahrknopf">Neue Karte (alles löschen)</button>
+  <button id="knMenueZu" class="zweitknopf">Schließen</button>
+</section>
+
+<div id="meldung" class="versteckt" role="alert"></div>
+
+<script src="js/vendor/polybool.min.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/model.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
