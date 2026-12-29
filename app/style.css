@@ -1,0 +1,119 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  color: #1d2a1d;
+  background: #9dbbd4;
+}
+#karte { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+
+/* Kopfzeile */
+#kopfzeile {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; gap: 8px; align-items: center;
+  padding: 8px 10px;
+  padding-top: max(8px, env(safe-area-inset-top));
+  background: rgba(28, 40, 28, 0.88);
+  color: #f2efe4;
+  z-index: 10;
+}
+#projektname {
+  flex: 1; min-width: 60px;
+  background: transparent; border: none; border-bottom: 1px solid rgba(242,239,228,.4);
+  color: #f2efe4; font-size: 16px; padding: 4px 2px;
+}
+#projektname:focus { outline: none; border-bottom-color: #d9a441; }
+.knopgruppe { display: flex; gap: 6px; flex-wrap: wrap; }
+.knopf {
+  background: rgba(242,239,228,.12); color: #f2efe4;
+  border: 1px solid rgba(242,239,228,.35); border-radius: 8px;
+  min-width: 40px; padding: 8px 10px; font-size: 15px;
+}
+.knopf:disabled { opacity: .35; }
+.knopf.aktiv { background: #d9a441; color: #1d2a1d; border-color: #d9a441; }
+
+/* Hinweiszeile */
+#hinweis {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  top: calc(58px + env(safe-area-inset-top));
+  background: rgba(28, 40, 28, 0.85); color: #f2efe4;
+  padding: 6px 14px; border-radius: 14px;
+  font-size: 14px; max-width: 92vw; text-align: center;
+  z-index: 9; pointer-events: none;
+}
+
+/* Werkzeugleiste unten */
+#werkzeuge {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(28, 40, 28, 0.92);
+  z-index: 10; overflow-x: auto;
+}
+.werkgruppe { display: flex; gap: 6px; }
+.werkzeug {
+  flex: 1 0 auto; min-width: 64px;
+  background: rgba(242,239,228,.1); color: #f2efe4;
+  border: 1px solid rgba(242,239,228,.3); border-radius: 10px;
+  padding: 6px 4px; font-size: 12.5px; line-height: 1.2;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.werkzeug .wz-bild { font-size: 19px; }
+.werkzeug.aktiv { background: #d9a441; color: #1d2a1d; border-color: #d9a441; }
+
+/* Panels */
+.versteckt { display: none !important; }
+#panel, #ebenenPanel, #reichPanel, #menuePanel {
+  position: fixed; left: 8px; right: 8px;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  max-height: 46vh; overflow-y: auto;
+  background: #f2efe4; color: #1d2a1d;
+  border: 1px solid #8a8264; border-radius: 12px;
+  padding: 12px 14px; z-index: 12;
+  box-shadow: 0 4px 16px rgba(0,0,0,.35);
+}
+#panel h2, #ebenenPanel h2, #reichPanel h2, #menuePanel h2 { margin: 0 0 8px; font-size: 17px; }
+.feld { display: block; margin: 8px 0; font-weight: 600; }
+.feld input[type="text"], .feld textarea, .feld select, .feld input[type="color"] {
+  display: block; width: 100%; margin-top: 4px;
+  font: inherit; padding: 8px; border: 1px solid #8a8264; border-radius: 8px;
+  background: #fff;
+}
+.feld input[type="color"] { padding: 2px; height: 42px; }
+.klein { font-size: 13px; color: #4d5a42; margin: 6px 0; }
+.hauptknopf, .zweitknopf, .gefahrknopf {
+  display: block; width: 100%; margin: 8px 0;
+  font: inherit; font-weight: 600;
+  border-radius: 8px; padding: 10px;
+}
+.hauptknopf { background: #3f6b35; color: #fff; border: 1px solid #3f6b35; }
+.zweitknopf { background: #e4ddc8; color: #1d2a1d; border: 1px solid #8a8264; }
+.gefahrknopf { background: #b0392e; color: #fff; border: 1px solid #b0392e; }
+.dateiKnopf { position: relative; overflow: hidden; text-align: center; cursor: pointer; }
+.dateiKnopf input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* Ebenenliste */
+#ebenenListe, #reichListe { list-style: none; margin: 0; padding: 0; }
+#ebenenListe li, #reichListe li {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid #d8d2bd;
+}
+#ebenenListe li span, #reichListe li span { flex: 1; }
+#ebenenListe button, #reichListe button {
+  font: inherit; border: 1px solid #8a8264; background: #fff;
+  border-radius: 8px; padding: 6px 10px;
+}
+#ebenenListe button.sperr, #reichListe button.weg { background: #f7d9d4; }
+#ebenenListe button.aus { opacity: .45; }
+#reichListe input[type="color"] { width: 44px; padding: 2px; border: 1px solid #8a8264; border-radius: 6px; }
+#reichListe input[type="text"] { font: inherit; padding: 6px; border: 1px solid #8a8264; border-radius: 6px; flex: 1; min-width: 60px; }
+
+/* Meldungen */
+#meldung {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  background: #b0392e; color: #fff;
+  padding: 10px 16px; border-radius: 10px;
+  max-width: 90vw; z-index: 20; text-align: center;
+}
+#meldung.ok { background: #3f6b35; }
